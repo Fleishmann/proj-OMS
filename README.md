@@ -2,40 +2,40 @@
 
 Um sistema simples de **gestão de pedidos** desenvolvido com:
 
-- **Backend:** .NET 7+, Entity Framework Core, PostgreSQL, Azure Service Bus  
-- **Frontend:** React + TailwindCSS  
-- **Banco de Dados:** PostgreSQL  
-- **Mensageria:** Azure Service Bus  
-- **Containerização:** Docker Compose  
+* **Backend:** .NET 7+, Entity Framework Core, PostgreSQL, Azure Service Bus
+* **Frontend:** React + TailwindCSS
+* **Banco de Dados:** PostgreSQL
+* **Mensageria:** Azure Service Bus
+* **Containerização:** Docker Compose
 
 ---
 
 ## 📂 Estrutura do Projeto
 
+```
 .
-├── OrderManagement.Api/ # Backend (.NET API)
-├── order-management-frontend/ # Frontend (React + TailwindCSS)
-├── docker-compose.yml # Orquestração de containers
+├── OrderManagement.Api/        # Backend (.NET API)
+├── order-management-frontend/  # Frontend (React + TailwindCSS)
+├── docker-compose.yml           # Orquestração de containers
 └── README.md
-
-yaml
-Copiar
-Editar
+```
 
 ---
 
 ## 🚀 Como Executar o Projeto
 
 ### 1️⃣ Clonar o repositório
+
 ```bash
 git clone https://github.com/Fleishmann/proj-OMS.git
 cd proj-OMS
-2️⃣ Configurar o appsettings.json
-No projeto OrderManagement.Api, edite o arquivo appsettings.Development.json:
+```
 
-json
-Copiar
-Editar
+### 2️⃣ Configurar o appsettings.json
+
+No projeto `OrderManagement.Api`, edite o arquivo `appsettings.Development.json`:
+
+```json
 {
   "ConnectionStrings": {
     "Postgres": "Host=postgres;Port=5432;Database=orderdb;Username=postgres;Password=suasenha"
@@ -44,12 +44,13 @@ Editar
     "ConnectionString": "sua_connection_string"
   }
 }
-3️⃣ Ajustar o docker-compose.yml
-No arquivo docker-compose.yml, verifique se as credenciais do PostgreSQL estão iguais às do appsettings.json:
+```
 
-yaml
-Copiar
-Editar
+### 3️⃣ Ajustar o docker-compose.yml
+
+No arquivo `docker-compose.yml`, verifique se as credenciais do PostgreSQL correspondem às definidas no `appsettings.json`:
+
+```yaml
 services:
   postgres:
     image: postgres:15
@@ -60,51 +61,52 @@ services:
       POSTGRES_DB: orderdb
     ports:
       - "5432:5432"
-💡 Dica: A senha e o banco no appsettings.json devem ser os mesmos definidos aqui.
+```
 
-4️⃣ Subir containers com Docker
-bash
-Copiar
-Editar
+💡 **Dica:** A senha e o nome do banco no `appsettings.json` devem ser os mesmos definidos aqui.
+
+### 4️⃣ Subir containers com Docker
+
+```bash
 docker-compose up --build
+```
+
 Isso irá iniciar:
 
-PostgreSQL
+* PostgreSQL
+* API .NET
+* Frontend React
 
-API .NET
+### 5️⃣ Aplicar migrations no banco
 
-Frontend React
-
-5️⃣ Aplicar migrations no banco
 O projeto já possui migrations criadas. Para criar as tabelas no banco do Docker:
 
-bash
-Copiar
-Editar
+```bash
 cd OrderManagement.Api
 dotnet ef database update
-Isso irá sincronizar o banco com as migrations existentes.
-Não é necessário apagar as migrations atuais.
+```
 
-6️⃣ Acessar o projeto
-API: http://localhost:5000/swagger
+> Isso irá sincronizar o banco com as migrations existentes. Não é necessário apagar as migrations atuais.
 
-Frontend: http://localhost:3000
+### 6️⃣ Acessar o projeto
 
-🛠 Tecnologias Utilizadas
-.NET 7+
+* **API:** [http://localhost:5000/swagger](http://localhost:5000/swagger)
+* **Frontend:** [http://localhost:3000](http://localhost:3000)
 
-Entity Framework Core
+---
 
-PostgreSQL
+## 🛠 Tecnologias Utilizadas
 
-Azure Service Bus
+* .NET 7+
+* Entity Framework Core
+* PostgreSQL
+* Azure Service Bus
+* React
+* TailwindCSS
+* Docker & Docker Compose
 
-React
+---
 
-TailwindCSS
+## 📜 Licença
 
-Docker & Docker Compose
-
-📜 Licença
 Este projeto está sob a licença MIT.
